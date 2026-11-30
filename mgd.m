@@ -1,4 +1,4 @@
-%% --- Fonction mgd ---
+%% --- mgd function (forward kinematics) ---
 function [T2, Ts] = mgd(theta, robot)
     N = length(robot.alpha);
     T = eye(4);

@@ -1,18 +1,18 @@
 function SimulerTrapeze(bot, Param, dt)
-% Simuler la commande trapézoïdale dans CoppeliaSim
-% bot     : structure contenant les limites du robot
-% Param   : paramètres de la loi trapézoïdale (qi, qf, t1, t2, tf)
-% dt      : pas de temps de simulation
+% Simulate the trapezoidal command in CoppeliaSim
+% bot     : structure containing the robot limits
+% Param   : trapezoidal profile parameters (qi, qf, t1, t2, tf)
+% dt      : simulation time step
 
 vrep = remApi('remoteApi'); 
 vrep.simxFinish(-1);        
 clientID = vrep.simxStart('127.0.0.1',19997,true,true,5000,5);
 
 if clientID < 0
-    error('Impossible de se connecter à CoppeliaSim');
+    error('Unable to connect to CoppeliaSim');
 end
 
-% Mode synchrone
+% Synchronous mode
 vrep.simxSynchronous(clientID, true);
 vrep.simxStartSimulation(clientID, vrep.simx_opmode_oneshot_wait);
 
@@ -26,7 +26,7 @@ t = 0:dt:Param.tf;
 Q = zeros(length(t), N);
 
 for k = 1:length(t)
-    Q(k,:) = CalculeQ(bot, Param, t(k)); % fonction de loi trapézoïdale
+    Q(k,:) = CalculeQ(bot, Param, t(k)); % trapezoidal profile function
 end
 
 for k = 1:length(t)

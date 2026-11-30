@@ -10,22 +10,22 @@ for i = 1:N
         q(i) = Param.qi(i);
 
     elseif t < Param.t1(i)
-        % Accélération
+        % Acceleration
         q(i) = Param.qi(i) + 0.5 * Param.amax(i) * t^2 * sgn;
 
     elseif t < Param.t2(i)
-        % Vitesse constante
+        % Constant velocity
         q(i) = Param.qi(i) + ...
                0.5 * Param.amax(i) * Param.t1(i)^2 * sgn + ...
                Param.vmax(i) * (t - Param.t1(i)) * sgn;
 
     elseif t <= Param.tf
-        % Décélération
+        % Deceleration
         dt = Param.tf - t;
         q(i) = Param.qf(i) - 0.5 * Param.amax(i) * dt^2 * sgn;
 
     else
-        % Fin
+        % End
         q(i) = Param.qf(i);
     end
 end

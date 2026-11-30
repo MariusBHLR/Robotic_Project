@@ -14,7 +14,7 @@ for i = 1:N+2
     J(:, i) = [vj; Zj];
 end    
 
-disp('Matrice Jacobienne géométrique :');
+disp('Geometric Jacobian matrix:');
 disp(J);
 
 
